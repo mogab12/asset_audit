@@ -17,3 +17,6 @@ export const caminhoTagsForaDoPadrao = () => montar("/tags-fora-do-padrao");
 export const caminhoArquivos = (query = {}) => montar("/arquivos", query);
 export const caminhoConflitos = () => montar("/conflitos");
 export const caminhoAuditor = (query = {}) => montar("/auditor", query);
+export const caminhoFotos = (query = {}) => montar("/fotos", query);
+export const caminhoFotosSetor = (setor, query = {}) => montar(`/fotos/${setor}`, query);
+export const caminhoFotosAparelho = (setor, id, query = {}) => montar(`/fotos/${setor}/${id}`, query);
