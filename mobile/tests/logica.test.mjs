@@ -22,12 +22,12 @@ const planilha = await import("../js/planilha.js");
 
 function item(campos = {}) {
   return {
-    status: "Não conforme", modelo_anterior: "AGILIA", modelo: "AGILIA",
-    tag_anterior: "BSER-0010", tag: "BSER-0010",
-    ns_anterior: "25508676", ns: "25508676",
+    status: "Não conforme", modelo_anterior: "MODELO-X", modelo: "MODELO-X",
+    tag_anterior: "TEST-0001", tag: "TEST-0001",
+    ns_anterior: "SN000001", ns: "SN000001",
     patrimonio_anterior: "", patrimonio: "",
-    setor_origem: "UNIDADE NEONATAL", setor_atual: "UNIDADE NEONATAL",
-    equipamento: "BOMBA DE SERINGA AGILIA  TAG:BSER-0010",
+    setor_origem: "SETOR A", setor_atual: "SETOR A",
+    equipamento: "EQUIPAMENTO DE TESTE  TAG:TEST-0001",
     motivo: "Pendente", observacao: "", executante: "", data: "",
     ...campos,
   };
@@ -106,27 +106,21 @@ test("planilha: mesclagem normal preserva motivos que o app deriva sozinho", asy
     ["Encontrado em outro local", "Equipamento Antigo", "Novo Equipamento", "Conforme"]);
 });
 
-test("planilha: revisarMotivos volta para Pendente (usado só na planilha de exemplo)", async () => {
-  const itens = [
-    item({ motivo: "Encontrado em outro local", status: "Conforme" }),
-    item({ motivo: "Equipamento Antigo", tag: "X-2", chave: "NOVO|X-2" }),
-    item({ motivo: "Novo Equipamento", tag: "X-3", chave: "NOVO|X-3" }),
-    item(AUDITADO_A), // "Conforme" não deve ser mexido
-  ];
-  const blob = planilha.gerar(itens);
-  const bytes = await blob.arrayBuffer();
-  const lidos = planilha.ler(bytes, { revisarMotivos: true });
-  assert.deepEqual(lidos.map((i) => i.motivo),
-    ["Pendente", "Pendente", "Pendente", "Conforme"]);
-  assert.equal(lidos[0].status, "Não conforme");
-});
+test("planilha: lê a base de equipamentos no formato do Effort", () => {
+  const folha = XLSX.utils.aoa_to_sheet([
+    ["ID", "TAG", "Nº de Série", "Patrimônio", "Equipamento", "Modelo", "Setor", "Coluna ignorada"],
+    [101, "TEST-0001", "SN000001", "999001", "EQUIPAMENTO DE TESTE", "MODELO-X", "SETOR A", "x"],
+    [102, "TEST-0002", "SN000002", "", "OUTRO EQUIPAMENTO", "MODELO-Y", "SETOR B", "y"],
+  ]);
+  const livro = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(livro, folha, "Equipamentos");
+  const bytes = XLSX.write(livro, { type: "array", bookType: "xlsx" });
 
-test("planilha: lê a base real de equipamentos do Effort (dados/Equipamentos.xlsx)", async () => {
-  const bytes = readFileSync(new URL("../dados/Equipamentos.xlsx", import.meta.url));
   const linhas = planilha.lerReferenciaEffort(bytes);
-  assert.ok(linhas.length > 0);
-  const encontrado = linhas.find((l) => l.id_effort === "13567");
-  assert.ok(encontrado, "ID 13567 deveria existir na base padrão");
-  assert.equal(encontrado.tag, "ACIOB-0004");
-  assert.equal(encontrado.setor, "UNIDADE DE ADULTOS");
+  assert.equal(linhas.length, 2);
+  const encontrado = linhas.find((l) => l.id_effort === "101");
+  assert.ok(encontrado, "ID 101 deveria ter sido lido");
+  assert.equal(encontrado.tag, "TEST-0001");
+  assert.equal(encontrado.setor, "SETOR A");
+  assert.equal(encontrado.patrimonio, "999001");
 });

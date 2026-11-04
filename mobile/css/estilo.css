@@ -515,7 +515,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--verde); outline:
 }
 .vazio--compacto { padding: 1.4rem 1rem; margin: 1rem 0; }
 
-/* ---------- Fotos de equipamentos não cadastrados ---------- */
+/* ---------- Fotos de aparelhos fora do sistema ---------- */
 .bloco__cabecalho {
   display: flex;
   align-items: center;

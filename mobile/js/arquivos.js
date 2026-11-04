@@ -1,39 +1,9 @@
 // Importar/exportar planilhas, base de equipamentos e fotos.
-import * as config from "./config.js";
 import * as mesclagem from "./mesclagem.js";
 import * as planilha from "./planilha.js";
 import * as repositorio from "./repositorio.js";
 import { criarZip } from "./zip.js";
 import { compactar } from "./utils.js";
-
-// Chamado uma vez na inicialização: garante que a base do Effort não fique vazia.
-export async function garantirReferenciaInicial() {
-  if (repositorio.totalReferenciaEffort() > 0) return;
-  const resposta = await fetch(config.ARQUIVO_EQUIPAMENTOS_PADRAO);
-  const bytes = await resposta.arrayBuffer();
-  const linhas = planilha.lerReferenciaEffort(bytes);
-  await repositorio.salvarReferenciaEffort(linhas);
-}
-
-// Chamado uma vez na inicialização: se a base de equipamentos auditados
-// estiver vazia (primeira vez que o app abre), importa a planilha de
-// exemplo, exatamente como se o usuário a tivesse importado manualmente.
-export async function garantirAuditoriaInicial() {
-  if (repositorio.resumo().total > 0) return;
-  const resposta = await fetch(config.ARQUIVO_AUDITORIA_PADRAO);
-  if (!resposta.ok) return;
-  const bytes = await resposta.arrayBuffer();
-  const itens = planilha.ler(bytes, { revisarMotivos: true });
-  await mesclagem.importar(itens, "Auditoria.xlsx (exemplo)", false);
-}
-
-export async function reverterEquipamentos() {
-  const resposta = await fetch(config.ARQUIVO_EQUIPAMENTOS_PADRAO);
-  const bytes = await resposta.arrayBuffer();
-  const linhas = planilha.lerReferenciaEffort(bytes);
-  await repositorio.salvarReferenciaEffort(linhas);
-  return linhas.length;
-}
 
 export async function importarEquipamentos(arquivo) {
   const bytes = await arquivo.arrayBuffer();

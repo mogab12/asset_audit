@@ -245,7 +245,7 @@ export function referenciaPorId(idEffort) {
   return _referenciaEffort.get(String(idEffort)) || null;
 }
 
-// --- Fotos de equipamentos não cadastrados --------------------------------
+// --- Fotos de aparelhos fora do sistema -----------------------------------
 
 export function fotosSetores() {
   const grupos = new Map();

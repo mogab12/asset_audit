@@ -8,3 +8,8 @@ node_modules/
 __pycache__/
 .pytest_cache/
 /dados/
+
+# Dados do hospital nunca entram no repositório
+*.xlsx
+*.xls
+*.db

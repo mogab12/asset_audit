@@ -47,7 +47,7 @@ export async function render(container, { params, query }) {
       <div class="cabecalho-setor__linha">
         <h1>${escapeHtml(nome)}</h1>
         <button type="button" class="botao botao--principal" id="botao-ler-qr">Ler QR code</button>
-        <a class="botao" href="${caminhoFotosSetor(nome)}">Aparelho não cadastrado</a>
+        <a class="botao" href="${caminhoFotosSetor(nome)}">Aparelho fora do sistema</a>
       </div>
       <p class="suave">${dadosSetor.auditados} de ${dadosSetor.total} auditados (${dadosSetor.percentual}%)</p>
       ${progresso(dadosSetor.auditados, dadosSetor.total, dadosSetor.percentual)}

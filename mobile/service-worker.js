@@ -1,6 +1,6 @@
 // Cache do app shell inteiro, para o app funcionar 100% offline depois do
 // primeiro carregamento (instalado ou não como PWA).
-const VERSAO = "v2";
+const VERSAO = "v3";
 const CACHE = `auditoria-ativos-${VERSAO}`;
 
 const ARQUIVOS = [
@@ -8,8 +8,6 @@ const ARQUIVOS = [
   "./index.html",
   "./manifest.json",
   "./css/estilo.css",
-  "./dados/Equipamentos.xlsx",
-  "./dados/Auditoria.xlsx",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./js/app.js",

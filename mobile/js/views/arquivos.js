@@ -80,9 +80,6 @@ export async function render(container) {
         </div>
         <button type="submit" class="botao botao--principal">Atualizar base</button>
       </form>
-      <form class="linha-form" id="form-reverter-equipamentos">
-        <button type="submit" class="botao botao--discreto">Reverter para o padrão</button>
-      </form>
     </section>
 
     <section class="bloco cartao cartao--perigo">
@@ -142,14 +139,6 @@ function ligarComportamentos(container) {
     } catch (erro) {
       mostrarAviso(`${arquivo.name}: ${erro.message || "não foi possível ler o arquivo."}`, "erro");
     }
-    render(container);
-  });
-
-  container.querySelector("#form-reverter-equipamentos").addEventListener("submit", async (evento) => {
-    evento.preventDefault();
-    if (!window.confirm("Reverter a base de equipamentos para o padrão do aplicativo?")) return;
-    const total = await arquivos.reverterEquipamentos();
-    mostrarAviso(`Base de equipamentos revertida para o padrão: ${total} equipamentos.`, "ok");
     render(container);
   });
 

@@ -1,4 +1,4 @@
-// Aba "Fotos": setores com equipamentos não cadastrados fotografados e
+// Aba "Fotos": setores com aparelhos fora do sistema fotografados e
 // exportação de tudo em .zip.
 import * as repositorio from "../repositorio.js";
 import * as arquivos from "../arquivos.js";
@@ -13,14 +13,14 @@ export async function render(container) {
   container.innerHTML = `
     <section class="bloco">
       <div class="bloco__cabecalho">
-        <h1>Fotos de equipamentos não cadastrados</h1>
+        <h1>Fotos de aparelhos fora do sistema</h1>
         <button type="button" class="botao botao--principal" id="botao-exportar-fotos"
                 ${setores.length ? "" : "disabled"}>Exportar fotos</button>
       </div>
       ${!setores.length ? `
         <p class="suave">
           Nenhum aparelho fotografado ainda. Para começar, entre num setor e
-          toque em “Aparelho não cadastrado”.
+          toque em “Aparelho fora do sistema”.
         </p>` : `
         <ul class="setores">
           ${setores.map((s) => `

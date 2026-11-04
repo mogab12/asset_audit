@@ -1,4 +1,4 @@
-// Cadastro de um equipamento não cadastrado: nome genérico, observação
+// Cadastro de um aparelho fora do sistema: nome genérico, observação
 // opcional e as fotos (plaqueta, nº de série, modelo, fabricante). Mesma
 // tela serve pra criar (id === "novo") e pra editar/anexar mais fotos depois.
 import * as repositorio from "../repositorio.js";
@@ -58,7 +58,7 @@ export async function render(container, { params }) {
       <div class="campo">
         <label for="nome">Nome genérico</label>
         <input id="nome" name="nome" required value="${escapeHtml(aparelhoInicial?.nome || "")}"
-               placeholder="Ex.: Monitor multiparâmetro sem plaqueta">
+               placeholder="Ex.: Monitor multiparâmetro">
       </div>
       <div class="campo">
         <label for="observacao">Observação (opcional)</label>
@@ -73,7 +73,7 @@ export async function render(container, { params }) {
     ${!criando ? `
       <section class="bloco">
         <h2>Fotos</h2>
-        <p class="dica">Fotografe a plaqueta de identificação, nº de série, modelo e fabricante do equipamento.</p>
+        <p class="dica">Fotografe todas as informações que o aparelho tiver: plaqueta de identificação, nº de série, modelo e fabricante.</p>
         <input type="file" accept="image/*" capture="environment" id="input-foto" hidden>
         <button type="button" class="botao" id="botao-tirar-foto">Tirar foto</button>
         <div id="grade-fotos-container">${htmlGrade(aparelhoInicial)}</div>

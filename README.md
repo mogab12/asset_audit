@@ -5,7 +5,7 @@ as planilhas exportadas pelo **Effort (GlobalThings)**.
 
 - Funciona **100% offline**: tudo fica guardado no próprio celular.
 - Lê o **QR code** das etiquetas do Effort pela câmera.
-- Permite **fotografar equipamentos não cadastrados** e exportar as fotos.
+- Permite **fotografar aparelhos que não estão no sistema** e exportar as fotos.
 - Junta o trabalho de vários auditores por meio de planilhas Excel.
 
 ---
@@ -37,11 +37,12 @@ Na primeira leitura de QR code ou foto, o Android pede permissão para usar a
 
 ### 1. Preparar a auditoria
 
-1. Toque no nome no topo da tela (**"Definir auditor"**) e informe o seu nome. Ele é gravado na coluna *Executante*.
-2. Em **Planilhas → Importar**, selecione a planilha de auditoria exportada pelo Effort e escolha **Substituir** para começar do zero.
+O app é instalado **vazio**: nenhuma planilha do hospital vem dentro dele.
+Antes de começar, carregue os dois arquivos exportados do Effort:
 
-Na primeira abertura, o app já vem com uma planilha de exemplo e com a base de
-equipamentos do Effort carregadas, para você conseguir testar na hora.
+1. Toque no nome no topo da tela (**"Definir auditor"**) e informe o seu nome. Ele é gravado na coluna *Executante*.
+2. Em **Planilhas → Importar**, selecione a **planilha de auditoria** exportada pelo Effort e escolha **Substituir**.
+3. Em **Planilhas → Base de equipamentos (Effort)**, selecione a **planilha de equipamentos** do Effort (colunas ID, TAG, Setor...) e toque em **Atualizar base**. Sem ela, o leitor de QR code não reconhece as etiquetas.
 
 ### 2. Auditar um setor
 
@@ -68,13 +69,15 @@ Dentro do setor:
 
 Para corrigir um registro, abra o item e salve de novo, ou use **Desfazer auditoria**.
 
-### 4. Equipamentos não cadastrados (fotos)
+### 4. Aparelhos fora do sistema (fotos)
 
-Encontrou um equipamento sem patrimônio ou que não existe no sistema?
+Encontrou um aparelho que não existe no sistema (não aparece em nenhum
+setor na pesquisa)? Aparelhos sem patrimônio que já estão cadastrados devem
+ser auditados normalmente, pelo formulário.
 
-1. Dentro do setor, toque em **Aparelho não cadastrado**.
-2. Toque em **+ Novo aparelho**, dê um **nome genérico** (ex.: *Monitor multiparâmetro sem plaqueta*) e, se quiser, uma observação.
-3. Toque em **Tirar foto** quantas vezes precisar. Fotografe a **plaqueta de identificação, o número de série, o modelo e o fabricante**.
+1. Dentro do setor, toque em **Aparelho fora do sistema**.
+2. Toque em **+ Novo aparelho**, dê um **nome genérico** (ex.: *Monitor multiparâmetro*) e, se quiser, uma observação.
+3. Toque em **Tirar foto** quantas vezes precisar. Fotografe **todas** as informações que o aparelho tiver: **plaqueta de identificação, número de série, modelo e fabricante**.
 
 Todas as fotos ficam na aba **Fotos**, organizadas por setor e por aparelho. O
 botão **Exportar fotos** gera um `.zip` separado da planilha, com uma pasta por
@@ -83,7 +86,7 @@ setor e por aparelho:
 ```
 Fotos_Auditoria_NOME_DATA.zip
 └── PRONTO SOCORRO INFANTIL/
-    └── Monitor sem plaqueta (#3)/
+    └── Monitor multiparâmetro (#3)/
         ├── foto-1.jpg
         └── foto-2.jpg
 ```
@@ -117,7 +120,7 @@ espaços também são ignoradas.
 
 ### 7. Outras opções em *Planilhas*
 
-- **Base de equipamentos (Effort):** atualiza a base usada pelo leitor de QR code a partir de uma exportação nova do Effort, ou volta para a base padrão.
+- **Base de equipamentos (Effort):** atualiza a base usada pelo leitor de QR code a partir de uma exportação nova do Effort.
 - **Apagar base:** digite `APAGAR` para limpar todos os equipamentos e conflitos deste celular.
 
 ### Problemas comuns
@@ -126,6 +129,7 @@ espaços também são ignoradas.
 |---|---|
 | O Android não deixa instalar o `.apk` | Permita "instalar apps desconhecidos" para o gerenciador de arquivos em uso |
 | A câmera não abre | Em *Ajustes → Apps → Auditoria de Ativos → Permissões*, libere a câmera |
+| "ID não encontrado na base de equipamentos" ao ler um QR code | Importe a planilha de equipamentos do Effort em *Planilhas → Base de equipamentos* |
 | "Colunas obrigatórias não encontradas" | A planilha precisa ter pelo menos *Equipamento* e *Setor Origem* ou *Setor Atual* na primeira linha |
 | "O arquivo não parece ser uma planilha" | Só são aceitos `.xls` e `.xlsx`. Abra no Excel e salve como `.xlsx` |
 
@@ -141,7 +145,6 @@ auditoria_ativos/
 ├── mobile/              O aplicativo em si (HTML, CSS e JavaScript, sem build)
 │   ├── index.html
 │   ├── css/estilo.css   Visual (cores nas variáveis do início do arquivo)
-│   ├── dados/           Planilhas padrão carregadas na primeira abertura
 │   ├── js/
 │   │   ├── config.js    Padrão de TAG, nomes de colunas, situações da TAG
 │   │   ├── views/       Uma tela por arquivo
@@ -168,6 +171,8 @@ O `.apk` é gerado em
 compacte-o como `app-debug.zip` na raiz do repositório.
 
 ### Testes
+
+Os testes usam apenas dados fictícios gerados no próprio teste.
 
 ```bash
 cd mobile

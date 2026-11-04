@@ -1,4 +1,4 @@
-// Lista de aparelhos não cadastrados fotografados dentro de um setor.
+// Lista de aparelhos fora do sistema fotografados dentro de um setor.
 import * as repositorio from "../repositorio.js";
 import { escapeHtml } from "../utils.js";
 import { caminhoFotos, caminhoFotosAparelho } from "../router-caminhos.js";
