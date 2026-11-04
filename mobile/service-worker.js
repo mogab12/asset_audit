@@ -1,6 +1,6 @@
 // Cache do app shell inteiro, para o app funcionar 100% offline depois do
 // primeiro carregamento (instalado ou não como PWA).
-const VERSAO = "v1";
+const VERSAO = "v2";
 const CACHE = `auditoria-ativos-${VERSAO}`;
 
 const ARQUIVOS = [
@@ -18,6 +18,7 @@ const ARQUIVOS = [
   "./js/componentes.js",
   "./js/config.js",
   "./js/db.js",
+  "./js/imagem.js",
   "./js/layout.js",
   "./js/mesclagem.js",
   "./js/planilha.js",
@@ -26,12 +27,16 @@ const ARQUIVOS = [
   "./js/router-caminhos.js",
   "./js/router.js",
   "./js/utils.js",
+  "./js/zip.js",
   "./js/vendor/jsQR.js",
   "./js/vendor/xlsx.full.min.js",
   "./js/views/arquivos.js",
   "./js/views/auditar.js",
   "./js/views/auditor.js",
   "./js/views/conflitos.js",
+  "./js/views/fotos.js",
+  "./js/views/fotos-aparelho.js",
+  "./js/views/fotos-setor.js",
   "./js/views/inicio.js",
   "./js/views/setor.js",
   "./js/views/tags.js",
