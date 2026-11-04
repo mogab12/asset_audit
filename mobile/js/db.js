@@ -2,7 +2,7 @@
 // Port de app/db.py: mesmas "tabelas", agora como object stores.
 
 const NOME_BANCO = "auditoria-ativos";
-const VERSAO = 1;
+const VERSAO = 2;
 
 let _promessaBanco = null;
 
@@ -23,6 +23,9 @@ function abrir() {
       }
       if (!banco.objectStoreNames.contains("preferencias")) {
         banco.createObjectStore("preferencias", { keyPath: "nome" });
+      }
+      if (!banco.objectStoreNames.contains("fotos_aparelhos")) {
+        banco.createObjectStore("fotos_aparelhos", { keyPath: "id", autoIncrement: true });
       }
     };
     pedido.onsuccess = () => resolve(pedido.result);
