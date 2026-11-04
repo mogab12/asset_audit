@@ -3,7 +3,7 @@
 // persiste cada mutação de volta no IndexedDB antes de resolver a promise.
 import * as db from "./db.js";
 import * as config from "./config.js";
-import { compactar, gerarChave, tagValida, texto } from "./utils.js";
+import { compactar, gerarChave, hoje, tagValida, texto } from "./utils.js";
 
 export const CAMPOS = Object.keys(config.COLUNAS);
 export const CAMPOS_REFERENCIA_EFFORT = Object.keys(config.COLUNAS_REFERENCIA_EFFORT);
@@ -16,6 +16,8 @@ let _referenciaEffort = new Map(); // id_effort -> registro
 let _conflitos = [];
 let _preferencias = new Map();
 let _proximoIdConflito = 1;
+let _fotosAparelhos = [];
+let _proximoIdFoto = 1;
 
 export async function inicializar() {
   _equipamentos = await db.getAll("equipamentos");
@@ -25,6 +27,11 @@ export async function inicializar() {
   _proximoIdConflito = 1 + _conflitos.reduce((max, c) => Math.max(max, c.id), 0);
   const preferencias = await db.getAll("preferencias");
   _preferencias = new Map(preferencias.map((p) => [p.nome, p.valor]));
+  _fotosAparelhos = await db.getAll("fotos_aparelhos");
+  _proximoIdFoto = 1 + _fotosAparelhos.reduce(
+    (max, a) => a.fotos.reduce((m, f) => Math.max(m, f.id), max),
+    0
+  );
 }
 
 export function ehPendente(item) {
@@ -238,6 +245,80 @@ export function totalReferenciaEffort() {
 
 export function referenciaPorId(idEffort) {
   return _referenciaEffort.get(String(idEffort)) || null;
+}
+
+// --- Fotos de equipamentos não cadastrados --------------------------------
+
+export function fotosSetores() {
+  const grupos = new Map();
+  for (const aparelho of _fotosAparelhos) {
+    grupos.set(aparelho.setor, (grupos.get(aparelho.setor) || 0) + 1);
+  }
+  return [...grupos.entries()]
+    .map(([setor, total]) => ({ setor, total }))
+    .sort((a, b) => a.setor.localeCompare(b.setor));
+}
+
+export function aparelhosDoSetor(setor) {
+  return _fotosAparelhos
+    .filter((a) => a.setor === setor)
+    .sort((a, b) => a.nome.localeCompare(b.nome));
+}
+
+export function aparelho(id) {
+  return _fotosAparelhos.find((a) => a.id === id) || null;
+}
+
+export async function salvarAparelho({ setor, nome, observacao = "" }) {
+  const registro = {
+    setor, nome: nome.trim(), observacao: observacao.trim(),
+    criadoEm: hoje(), fotos: [],
+  };
+  const id = await db.put("fotos_aparelhos", registro);
+  registro.id = id;
+  _fotosAparelhos.push(registro);
+  return registro;
+}
+
+export async function atualizarAparelho(id, { nome, observacao }) {
+  const registro = _fotosAparelhos.find((a) => a.id === id);
+  if (!registro) return;
+  registro.nome = nome.trim();
+  registro.observacao = (observacao || "").trim();
+  await db.put("fotos_aparelhos", registro);
+}
+
+export async function adicionarFoto(aparelhoId, blob) {
+  const registro = _fotosAparelhos.find((a) => a.id === aparelhoId);
+  if (!registro) return;
+  registro.fotos.push({ id: _proximoIdFoto++, blob, criadoEm: hoje() });
+  await db.put("fotos_aparelhos", registro);
+}
+
+export async function removerFoto(aparelhoId, fotoId) {
+  const registro = _fotosAparelhos.find((a) => a.id === aparelhoId);
+  if (!registro) return;
+  registro.fotos = registro.fotos.filter((f) => f.id !== fotoId);
+  await db.put("fotos_aparelhos", registro);
+}
+
+export async function removerAparelho(id) {
+  _fotosAparelhos = _fotosAparelhos.filter((a) => a.id !== id);
+  await db.del("fotos_aparelhos", id);
+}
+
+export function todosAparelhosAgrupadosPorSetor() {
+  const grupos = new Map();
+  for (const registro of _fotosAparelhos) {
+    if (!grupos.has(registro.setor)) grupos.set(registro.setor, []);
+    grupos.get(registro.setor).push(registro);
+  }
+  return [...grupos.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([setor, aparelhos]) => ({
+      setor,
+      aparelhos: [...aparelhos].sort((a, b) => a.nome.localeCompare(b.nome)),
+    }));
 }
 
 // --- Preferências -----------------------------------------------------------
