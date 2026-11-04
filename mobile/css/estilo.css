@@ -515,6 +515,66 @@ input:focus, select:focus, textarea:focus { border-color: var(--verde); outline:
 }
 .vazio--compacto { padding: 1.4rem 1rem; margin: 1rem 0; }
 
+/* ---------- Fotos de equipamentos não cadastrados ---------- */
+.bloco__cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+
+.lista-aparelhos {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: .75rem;
+}
+
+.cartao-aparelho {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: .5rem;
+  border-radius: var(--raio);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  text-decoration: none;
+  color: inherit;
+}
+
+.cartao-aparelho:hover { border-color: var(--verde); }
+
+.cartao-aparelho__miniatura {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--cinza-claro);
+}
+
+.cartao-aparelho__nome { font-weight: 600; overflow-wrap: anywhere; }
+.cartao-aparelho__conta { font-size: .85rem; color: var(--suave); }
+
+.grade-fotos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: .75rem;
+  margin-top: .5rem;
+}
+
+.grade-fotos__item { display: flex; flex-direction: column; gap: .35rem; }
+.grade-fotos__item img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--linha);
+}
+
+.botao--pequeno { padding: .25rem .5rem; font-size: .8rem; }
+
 /* ---------- Celular ---------- */
 @media (max-width: 640px) {
   h1 { font-size: 1.35rem; }
