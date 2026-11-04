@@ -1,5 +1,4 @@
-// Leitura e gravação de planilhas no formato exportado pelo Effort
-// (port de app/planilha.py, usando SheetJS no lugar do openpyxl/xlrd).
+// Leitura e gravação de planilhas no formato exportado pelo Effort (via SheetJS).
 import * as config from "./config.js";
 import { semAcentos, texto } from "./utils.js";
 
@@ -26,7 +25,7 @@ const TITULO_PARA_CAMPO_EFFORT = mapaTituloParaCampo(config.COLUNAS_REFERENCIA_E
 
 // Classificações que o próprio app deriva sozinho durante a auditoria
 // (comparando setor de origem/atual). A planilha de exemplo carregada na
-// primeira abertura do app (dados_padrao/Auditoria.xlsx) não tem garantia de
+// primeira abertura do app (dados/Auditoria.xlsx) não tem garantia de
 // que essas classificações ainda estejam corretas, então elas voltam para
 // "Pendente" nesse caso — ver `revisarMotivos` em `ler()`.
 //

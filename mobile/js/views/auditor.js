@@ -1,4 +1,4 @@
-// Definir o nome do auditor (port de principal.auditor()).
+// Definir o nome do auditor.
 import * as repositorio from "../repositorio.js";
 import { escapeHtml } from "../utils.js";
 import { navegarPara } from "../router.js";

@@ -1,4 +1,4 @@
-// Pedaços de interface reutilizados em várias telas (port de _componentes.html).
+// Pedaços de interface reutilizados em várias telas.
 import * as config from "./config.js";
 import { escapeHtml, nomeCurto } from "./utils.js";
 import { caminhoItem } from "./router-caminhos.js";
@@ -68,7 +68,6 @@ export function busca(caminhoRaw, consulta, placeholder, { autofoco = true, id =
     </form>`;
 }
 
-// Liga o comportamento de todos os formulários de busca renderizados na tela.
 export function ligarFormulariosBusca(container, navegarPara) {
   container.querySelectorAll("form.busca").forEach((form) => {
     form.addEventListener("submit", (evento) => {

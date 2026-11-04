@@ -1,5 +1,4 @@
-// Cabeçalho (nome do auditor, contador de conflitos) e avisos "flash"
-// (port do base.html + do context_processor de app/__init__.py).
+// Cabeçalho (nome do auditor, contador de conflitos) e avisos na tela.
 import * as repositorio from "./repositorio.js";
 import { caminhoAuditor } from "./router-caminhos.js";
 

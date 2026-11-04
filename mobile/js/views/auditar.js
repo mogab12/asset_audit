@@ -1,4 +1,4 @@
-// Formulário de auditoria de um equipamento (port de auditoria.auditar()/_salvar()).
+// Formulário de auditoria de um equipamento.
 import * as config from "../config.js";
 import * as repositorio from "../repositorio.js";
 import * as auditoria from "../auditoria.js";

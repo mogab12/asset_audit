@@ -1,4 +1,4 @@
-// Resolução de conflitos de mesclagem (port de arquivos.conflitos()/resolver()).
+// Resolução de conflitos de mesclagem.
 import * as config from "../config.js";
 import * as mesclagem from "../mesclagem.js";
 import * as repositorio from "../repositorio.js";

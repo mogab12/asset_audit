@@ -1,4 +1,4 @@
-// Tela inicial: setores, pesquisa (port de principal.inicio()).
+// Tela inicial: resumo da auditoria e lista/pesquisa de setores.
 import * as repositorio from "../repositorio.js";
 import { setorCorresponde, escapeHtml } from "../utils.js";
 import { busca, progresso, ligarFormulariosBusca } from "../componentes.js";

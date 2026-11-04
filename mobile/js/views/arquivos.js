@@ -1,5 +1,4 @@
-// Importar/exportar planilhas, base de equipamentos e apagar a base
-// (port de app/rotas/arquivos.py + templates/arquivos.html).
+// Importar/exportar planilhas, base de equipamentos e apagar a base.
 import * as arquivos from "../arquivos.js";
 import * as repositorio from "../repositorio.js";
 import { caminhoConflitos } from "../router-caminhos.js";

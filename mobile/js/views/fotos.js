@@ -1,6 +1,5 @@
-// Aba "Fotos": lista de setores com equipamentos não cadastrados
-// fotografados, e exportação de tudo em .zip (port da ideia de
-// views/inicio.js, mas pra fotos em vez de equipamentos).
+// Aba "Fotos": setores com equipamentos não cadastrados fotografados e
+// exportação de tudo em .zip.
 import * as repositorio from "../repositorio.js";
 import * as arquivos from "../arquivos.js";
 import { escapeHtml } from "../utils.js";

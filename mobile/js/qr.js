@@ -1,5 +1,4 @@
-// Leitor de QR code pela câmera (port de app/static/js/qr.js), chamando
-// auditoria.escanear() diretamente no lugar de um fetch ao servidor.
+// Leitor de QR code pela câmera.
 //
 // Dois modos, dependendo de onde o app está rodando:
 //

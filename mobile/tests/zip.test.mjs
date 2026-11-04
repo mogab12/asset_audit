@@ -28,11 +28,8 @@ test("montarZipBytes: round-trip via unzip (CRC/estrutura) e zipfile do Python (
     // zipfile do Python abaixo — duas implementações concordando).
     execFileSync("unzip", ["-t", arquivoZip]);
 
-    // A `unzip` do Info-ZIP desta máquina (6.00/2009) não decodifica nomes
-    // de arquivo UTF-8 corretamente na extração, mesmo com a flag de nome em
-    // UTF-8 certa (bug/limitação conhecida dessa versão) — por isso a
-    // verificação de conteúdo/nomes usa o `zipfile` do Python (lê a flag de
-    // UTF-8 corretamente, igual Windows/macOS/7-Zip/Android fariam).
+    // A `unzip` do Info-ZIP 6.00 não decodifica nomes UTF-8 na extração, então
+    // nomes e conteúdo são conferidos com o `zipfile` do Python.
     const saidaJson = execFileSync("python3", ["-I", "-c", `
 import json, sys, zipfile
 with zipfile.ZipFile(sys.argv[1]) as z:

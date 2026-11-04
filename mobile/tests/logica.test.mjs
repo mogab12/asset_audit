@@ -1,5 +1,4 @@
-// Testes das regras principais, sem navegador (espelha tests/test_regras.py).
-// Rode com: node --test mobile/tests/logica.test.mjs
+// Testes das regras principais, sem navegador. Rode com: npm test (em mobile/)
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import test from "node:test";

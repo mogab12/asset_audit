@@ -1,4 +1,4 @@
-// TAGs fora do padrão, agrupadas por setor (port de principal.tags_fora_do_padrao()).
+// TAGs fora do padrão, agrupadas por setor.
 import * as repositorio from "../repositorio.js";
 import { escapeHtml } from "../utils.js";
 import { cartaoItem } from "../componentes.js";

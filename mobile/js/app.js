@@ -1,4 +1,4 @@
-// Bootstrap da PWA: inicializa os dados, garante a base padrão e liga o roteador.
+// Inicialização: carrega os dados, garante a base padrão e liga o roteador.
 import * as repositorio from "./repositorio.js";
 import * as arquivos from "./arquivos.js";
 import * as router from "./router.js";

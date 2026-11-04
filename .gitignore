@@ -1,9 +1,10 @@
-.venv/
-.venv-1/
+node_modules/
+.vscode/
+.claude/
+.internal/
+
+# Restos locais da antiga versão em Python (não fazem parte do app)
+.venv*/
 __pycache__/
-*.pyc
 .pytest_cache/
-dados/*.db
-dados/*.db-*
-dados/Equipamentos.xlsx
-.vscode/browse.vc.db*
+/dados/

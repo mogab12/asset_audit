@@ -1,5 +1,4 @@
-// Lista de itens de um setor, com busca, filtros e leitor de QR code
-// (port de principal.setor()).
+// Lista de itens de um setor, com busca, filtros e leitor de QR code.
 import * as repositorio from "../repositorio.js";
 import { termosPesquisa, compactar, escapeHtml } from "../utils.js";
 import { busca, cartaoItem, progresso, ligarFormulariosBusca } from "../componentes.js";

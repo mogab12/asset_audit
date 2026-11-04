@@ -1,5 +1,5 @@
-// Configurações do aplicativo (port de config.py). Tudo que costuma mudar
-// (padrão de TAG, nomes de colunas) fica aqui.
+// Configurações do aplicativo. Tudo que costuma mudar (padrão de TAG, nomes
+// de colunas) fica aqui.
 
 export const PADRAO_TAG = /^[A-Z][A-Z0-9]*-?[0-9]+$/;
 

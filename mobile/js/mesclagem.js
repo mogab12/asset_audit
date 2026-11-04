@@ -1,4 +1,4 @@
-// Regras para juntar planilhas de vários auditores (port de app/mesclagem.py).
+// Regras para juntar planilhas de vários auditores.
 //
 // Quando o mesmo equipamento aparece mais de uma vez (no mesmo arquivo, em
 // arquivos diferentes ou já existe na base):

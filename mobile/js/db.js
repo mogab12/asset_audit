@@ -1,5 +1,4 @@
 // Banco de dados local (IndexedDB, um banco por celular).
-// Port de app/db.py: mesmas "tabelas", agora como object stores.
 
 const NOME_BANCO = "auditoria-ativos";
 const VERSAO = 2;

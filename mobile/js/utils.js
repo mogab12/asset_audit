@@ -1,4 +1,4 @@
-// Funções pequenas e reutilizáveis (port de app/utils.py).
+// Funções pequenas e reutilizáveis.
 import { PADRAO_TAG } from "./config.js";
 
 export function texto(valor) {

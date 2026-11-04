@@ -1,5 +1,4 @@
-// Lógica de auditoria de um equipamento e do leitor de QR code
-// (port de app/rotas/auditoria.py, sem a parte de HTTP/Flask).
+// Lógica de auditoria de um equipamento e do leitor de QR code.
 import * as config from "./config.js";
 import * as repositorio from "./repositorio.js";
 import { hoje, nomeCurto, texto } from "./utils.js";

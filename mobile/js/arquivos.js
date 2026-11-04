@@ -1,4 +1,4 @@
-// Importar/exportar planilhas e base de equipamentos (port de app/rotas/arquivos.py).
+// Importar/exportar planilhas, base de equipamentos e fotos.
 import * as config from "./config.js";
 import * as mesclagem from "./mesclagem.js";
 import * as planilha from "./planilha.js";

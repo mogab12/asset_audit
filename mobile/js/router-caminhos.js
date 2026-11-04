@@ -1,5 +1,4 @@
-// Monta strings de "#/caminho?query" para usar em atributos href (equivalente
-// ao url_for() do Flask, mas para hrefs estáticos, sem precisar de clique/JS).
+// Monta strings "#/caminho?query" para usar em atributos href.
 
 function montar(caminho, query = {}) {
   const partes = caminho.split("/").map((p) => (p ? encodeURIComponent(p) : p)).join("/");

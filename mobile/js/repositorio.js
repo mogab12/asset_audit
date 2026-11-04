@@ -1,6 +1,5 @@
-// Todas as "consultas" ficam aqui (port de app/repositorio.py). Em vez de SQL,
-// mantém um cache em memória (carregado do IndexedDB na inicialização) e
-// persiste cada mutação de volta no IndexedDB antes de resolver a promise.
+// Todas as consultas ficam aqui: cache em memória carregado do IndexedDB na
+// inicialização; cada mutação é gravada de volta antes de resolver a promise.
 import * as db from "./db.js";
 import * as config from "./config.js";
 import { compactar, gerarChave, hoje, tagValida, texto } from "./utils.js";
@@ -117,7 +116,6 @@ export async function limparTudo() {
 
 // --- Setores ---------------------------------------------------------------
 
-// Lista de setores com totais para a tela inicial.
 export function setores() {
   const grupos = new Map();
   for (const item of _equipamentos) {
