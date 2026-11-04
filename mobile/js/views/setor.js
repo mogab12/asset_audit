@@ -3,7 +3,7 @@
 import * as repositorio from "../repositorio.js";
 import { termosPesquisa, compactar, escapeHtml } from "../utils.js";
 import { busca, cartaoItem, progresso, ligarFormulariosBusca } from "../componentes.js";
-import { caminhoInicio, caminhoSetor } from "../router-caminhos.js";
+import { caminhoInicio, caminhoSetor, caminhoFotosSetor } from "../router-caminhos.js";
 import { navegarPara, aoSairDaRota } from "../router.js";
 import { atualizarCabecalho } from "../layout.js";
 import { configurarLeitor } from "../qr.js";
@@ -48,6 +48,7 @@ export async function render(container, { params, query }) {
       <div class="cabecalho-setor__linha">
         <h1>${escapeHtml(nome)}</h1>
         <button type="button" class="botao botao--principal" id="botao-ler-qr">Ler QR code</button>
+        <a class="botao" href="${caminhoFotosSetor(nome)}">Aparelho não cadastrado</a>
       </div>
       <p class="suave">${dadosSetor.auditados} de ${dadosSetor.total} auditados (${dadosSetor.percentual}%)</p>
       ${progresso(dadosSetor.auditados, dadosSetor.total, dadosSetor.percentual)}

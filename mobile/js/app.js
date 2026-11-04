@@ -11,6 +11,9 @@ import * as tags from "./views/tags.js";
 import * as arquivosView from "./views/arquivos.js";
 import * as conflitos from "./views/conflitos.js";
 import * as auditor from "./views/auditor.js";
+import * as fotos from "./views/fotos.js";
+import * as fotosSetor from "./views/fotos-setor.js";
+import * as fotosAparelho from "./views/fotos-aparelho.js";
 
 // Dentro do app Android (Capacitor), o service worker é redundante — tudo já
 // vem empacotado no .apk — e pode até atrapalhar: se ele passar a responder
@@ -68,6 +71,9 @@ async function iniciar() {
   router.registrar("/arquivos", arquivosView.render);
   router.registrar("/conflitos", conflitos.render);
   router.registrar("/auditor", auditor.render);
+  router.registrar("/fotos", fotos.render);
+  router.registrar("/fotos/:setor", fotosSetor.render);
+  router.registrar("/fotos/:setor/:id", fotosAparelho.render);
 
   atualizarCabecalho();
   router.iniciar(document.getElementById("app"));
