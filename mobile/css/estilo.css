@@ -3,6 +3,8 @@
    Cores e medidas ficam nas variáveis abaixo: altere aqui para mudar o visual.
    ========================================================================== */
 :root {
+  /* App só claro: impede que controles nativos (select, checkbox) mudem no modo escuro do Android. */
+  color-scheme: light;
   --tinta: #1b2a33;
   --suave: #5b6a71;
   --fundo: #eaf0ee;
@@ -447,6 +449,36 @@ input:not([type=radio]):not([type=file]):not([type=checkbox]), select, textarea 
 textarea { resize: vertical; }
 input:focus, select:focus, textarea:focus { border-color: var(--verde); outline: 2px solid var(--verde-claro); }
 .maiusculo { text-transform: uppercase; }
+
+/* ---------- Lista de sugestões (substitui o datalist) ---------- */
+.lista-busca__campo { position: relative; }
+.lista-busca {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  z-index: 20;
+  margin: 4px 0 0;
+  padding: 4px 0;
+  list-style: none;
+  max-height: 45vh;
+  overflow-y: auto;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  box-shadow: 0 4px 12px rgba(27, 42, 51, .15);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--tinta) 15%, transparent);
+}
+.lista-busca__item {
+  padding: .65rem .8rem;
+  min-height: 44px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--linha);
+}
+.lista-busca__item:last-child { border-bottom: 0; }
+.lista-busca__item:hover,
+.lista-busca__item--ativo { background: var(--verde-claro); }
+.lista-busca__vazio { padding: .65rem .8rem; color: var(--suave); }
 
 .dica { font-size: .85rem; color: var(--suave); margin: .3rem 0 0; }
 .dica--ambar { color: var(--ambar); background: var(--ambar-claro); padding: .3rem .6rem; border-radius: 6px; }

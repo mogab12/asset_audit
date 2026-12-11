@@ -10,6 +10,7 @@ import { canonico, validarAparelho } from "../aparelhos-fora.js";
 import { caminhoFotosSetor } from "../router-caminhos.js";
 import { navegarPara, aoSairDaRota } from "../router.js";
 import { atualizarCabecalho, mostrarAviso } from "../layout.js";
+import { ligarListaBusca } from "../lista-busca.js";
 
 export async function render(container, { params }) {
   atualizarCabecalho();
@@ -83,19 +84,15 @@ export async function render(container, { params }) {
 
       <div class="campo">
         <label for="plano_descricao">Plano descrição (nome do equipamento)</label>
-        <input id="plano_descricao" name="plano_descricao" list="lista-planos" autocomplete="off"
+        <input id="plano_descricao" name="plano_descricao" autocomplete="off"
                value="${escapeHtml(a.plano_descricao)}" placeholder="Digite para buscar">
-        <datalist id="lista-planos">
-          ${opcoes.planos.map((p) => `<option value="${escapeHtml(p)}"></option>`).join("")}
-        </datalist>
         <p class="dica dica--erro" data-erro="plano_descricao" hidden></p>
       </div>
 
       <div class="campo">
         <label for="fabricante">Fabricante</label>
-        <input id="fabricante" name="fabricante" list="lista-fabricantes" autocomplete="off"
+        <input id="fabricante" name="fabricante" autocomplete="off"
                value="${escapeHtml(a.fabricante)}" placeholder="Digite para buscar">
-        <datalist id="lista-fabricantes"></datalist>
         <label class="caixinha">
           <input type="checkbox" id="fabricante-livre" ${marcas.fabricanteLivre ? "checked" : ""}>
           <span>Fabricante não encontrado</span>
@@ -105,9 +102,8 @@ export async function render(container, { params }) {
 
       <div class="campo">
         <label for="modelo">Modelo</label>
-        <input id="modelo" name="modelo" list="lista-modelos" autocomplete="off"
+        <input id="modelo" name="modelo" autocomplete="off"
                value="${escapeHtml(a.modelo)}" placeholder="Digite para buscar">
-        <datalist id="lista-modelos"></datalist>
         <label class="caixinha">
           <input type="checkbox" id="modelo-livre" ${marcas.modeloLivre ? "checked" : ""} ${marcas.fabricanteLivre ? "disabled" : ""}>
           <span>Modelo não encontrado</span>
@@ -203,61 +199,46 @@ function ligarComportamentos(container, { opcoes, setor, criando, aparelhoId, at
   const campoPlano = form.querySelector("#plano_descricao");
   const campoFab = form.querySelector("#fabricante");
   const caixaFab = form.querySelector("#fabricante-livre");
-  const listaFab = form.querySelector("#lista-fabricantes");
   const campoMod = form.querySelector("#modelo");
   const caixaMod = form.querySelector("#modelo-livre");
-  const listaMod = form.querySelector("#lista-modelos");
   let modeloAntesDoFabricante = marcas.modeloLivreProprio;
-
-  const preencherLista = (lista, valores) => {
-    lista.innerHTML = valores.map((v) => `<option value="${escapeHtml(v)}"></option>`).join("");
-  };
 
   const planoEscolhido = () => canonico(campoPlano.value, opcoes.planos) ?? "";
   const fabricanteEscolhido = () => canonico(campoFab.value, opcoes.fabricantes) ?? "";
 
-  function atualizarListas() {
-    const plano = planoEscolhido();
-    preencherLista(listaFab, opcoes.fabricantesDoPlano(plano));
-    preencherLista(listaMod, caixaFab.checked ? [] : opcoes.modelosDoFabricante(fabricanteEscolhido(), plano));
-  }
+  // As listas leem o plano/fabricante no momento de abrir, então sempre acompanham a escolha.
+  ligarListaBusca(campoPlano, { opcoes: () => opcoes.planos });
+  const listaFab = ligarListaBusca(campoFab, {
+    opcoes: () => opcoes.fabricantesDoPlano(planoEscolhido()),
+  });
+  const listaMod = ligarListaBusca(campoMod, {
+    opcoes: () => opcoes.modelosDoFabricante(fabricanteEscolhido(), planoEscolhido()),
+  });
 
-  // Caixinha do fabricante marcada: fabricante e modelo viram texto livre.
+  // Caixinha do fabricante marcada: fabricante e modelo viram texto livre (sem sugestões).
   function aplicarCaixinhas() {
     if (caixaFab.checked) {
       caixaMod.checked = true;
       caixaMod.disabled = true;
-      campoFab.removeAttribute("list");
-      campoFab.placeholder = "Digite o fabricante";
     } else {
       caixaMod.disabled = false;
-      campoFab.setAttribute("list", "lista-fabricantes");
-      campoFab.placeholder = "Digite para buscar";
     }
-    if (caixaMod.checked) {
-      campoMod.removeAttribute("list");
-      campoMod.placeholder = "Digite o modelo";
-    } else {
-      campoMod.setAttribute("list", "lista-modelos");
-      campoMod.placeholder = "Digite para buscar";
-    }
+    const fabricanteLivre = caixaFab.checked;
+    const modeloLivre = caixaMod.checked;
+    listaFab.desativar(fabricanteLivre);
+    listaMod.desativar(modeloLivre);
+    campoFab.placeholder = fabricanteLivre ? "Digite o fabricante" : "Digite para buscar";
+    campoMod.placeholder = modeloLivre ? "Digite o modelo" : "Digite para buscar";
   }
 
   caixaFab.addEventListener("change", () => {
     if (caixaFab.checked) modeloAntesDoFabricante = caixaMod.checked;
     else caixaMod.checked = modeloAntesDoFabricante;
     aplicarCaixinhas();
-    atualizarListas();
   });
 
   caixaMod.addEventListener("change", aplicarCaixinhas);
 
-  for (const evento of ["input", "change"]) {
-    campoPlano.addEventListener(evento, atualizarListas);
-    campoFab.addEventListener(evento, atualizarListas);
-  }
-
-  atualizarListas();
   aplicarCaixinhas();
 
   function limparErros() {
