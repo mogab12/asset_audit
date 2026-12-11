@@ -62,3 +62,18 @@ export const COLUNAS_REFERENCIA_EFFORT = {
 // https://huusp.globalthings.net/Mobile/MEquipamentoPropriedade.aspx?eqp=16933
 // — o que interessa é o número depois de "eqp=".
 export const PADRAO_URL_EFFORT = /eqp=(\d+)/;
+
+// Tipo de posse do aparelho fora do sistema. Na tela: "Tipo de posse";
+// na tabela exportada: coluna "Situação do Equipamento" (nome do Effort).
+export const TIPOS_POSSE = {
+  PROPRIO: "Próprio",
+  COMODATO: "Comodato",
+  LOCADO: "Locado",
+  EMPRESTADO: "Emprestado",
+};
+
+export const COLUNAS_TABELA_APARELHOS = [
+  "Setor", "Modelo", "Plano Descrição", "Fabricante",
+  "Situação do Equipamento", "Nº Série", "Patrimônio",
+];
+export const NOME_ABA_APARELHOS = "Aparelhos";
