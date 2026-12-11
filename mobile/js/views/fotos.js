@@ -13,10 +13,15 @@ export async function render(container) {
   container.innerHTML = `
     <section class="bloco">
       <div class="bloco__cabecalho">
-        <h1>Fotos de aparelhos fora do sistema</h1>
-        <button type="button" class="botao botao--principal" id="botao-exportar-fotos"
-                ${setores.length ? "" : "disabled"}>Exportar fotos</button>
+        <h1>Aparelhos fora do sistema</h1>
+        <div class="acoes">
+          <button type="button" class="botao" id="botao-exportar-tabela"
+                  ${setores.length ? "" : "disabled"}>Exportar tabela</button>
+          <button type="button" class="botao botao--principal" id="botao-exportar-fotos"
+                  ${setores.length ? "" : "disabled"}>Exportar fotos</button>
+        </div>
       </div>
+      ${setores.length ? '<p class="dica">A tabela e as fotos são exportadas em arquivos separados.</p>' : ""}
       ${!setores.length ? `
         <p class="suave">
           Nenhum aparelho fotografado ainda. Para começar, entre num setor e
@@ -33,15 +38,21 @@ export async function render(container) {
         </ul>`}
     </section>`;
 
-  const botaoExportar = container.querySelector("#botao-exportar-fotos");
-  botaoExportar?.addEventListener("click", async () => {
-    botaoExportar.disabled = true;
+  ligarExportacao(container.querySelector("#botao-exportar-tabela"),
+    () => arquivos.exportarTabelaAparelhos(), "Não foi possível exportar a tabela.");
+  ligarExportacao(container.querySelector("#botao-exportar-fotos"),
+    () => arquivos.exportarFotos(), "Não foi possível exportar as fotos.");
+}
+
+function ligarExportacao(botao, exportar, mensagemErro) {
+  botao?.addEventListener("click", async () => {
+    botao.disabled = true;
     try {
-      await arquivos.exportarFotos();
+      await exportar();
     } catch {
-      mostrarAviso("Não foi possível exportar as fotos.", "erro");
+      mostrarAviso(mensagemErro, "erro");
     } finally {
-      botaoExportar.disabled = false;
+      botao.disabled = false;
     }
   });
 }

@@ -19,10 +19,14 @@ export async function render(container, { params }) {
       urlsCriadas.push(url);
       miniatura = `<img class="cartao-aparelho__miniatura" src="${url}" alt="">`;
     }
+    const modeloFabricante = [aparelho.fabricante, aparelho.modelo].filter(Boolean).join(" · ");
+    const identificacao = aparelho.ns ? `NS: ${aparelho.ns}` : (aparelho.patrimonio ? `Patrimônio: ${aparelho.patrimonio}` : "");
     return `
       <a class="cartao-aparelho" href="${caminhoFotosAparelho(setor, aparelho.id)}">
         ${miniatura}
-        <span class="cartao-aparelho__nome">${escapeHtml(aparelho.nome)}</span>
+        <span class="cartao-aparelho__nome">${escapeHtml(aparelho.plano_descricao)}</span>
+        ${modeloFabricante ? `<span class="cartao-aparelho__detalhe">${escapeHtml(modeloFabricante)}</span>` : ""}
+        ${identificacao ? `<span class="cartao-aparelho__detalhe">${escapeHtml(identificacao)}</span>` : ""}
         <span class="cartao-aparelho__conta">${aparelho.fotos.length} foto(s)</span>
       </a>`;
   }

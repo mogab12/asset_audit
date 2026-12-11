@@ -2,6 +2,7 @@
 // inicialização; cada mutação é gravada de volta antes de resolver a promise.
 import * as db from "./db.js";
 import * as config from "./config.js";
+import { normalizarAparelho, opcoesCadastro } from "./aparelhos-fora.js";
 import { compactar, gerarChave, hoje, tagValida, texto } from "./utils.js";
 
 export const CAMPOS = Object.keys(config.COLUNAS);
@@ -247,6 +248,10 @@ export function referenciaPorId(idEffort) {
 
 // --- Fotos de aparelhos fora do sistema -----------------------------------
 
+// As telas recebem cópias normalizadas (campos novos, sem `nome`). Quem altera
+// usa o registro bruto de _fotosAparelhos.
+const porPlano = (a, b) => a.plano_descricao.localeCompare(b.plano_descricao, "pt-BR");
+
 export function fotosSetores() {
   const grupos = new Map();
   for (const aparelho of _fotosAparelhos) {
@@ -260,29 +265,44 @@ export function fotosSetores() {
 export function aparelhosDoSetor(setor) {
   return _fotosAparelhos
     .filter((a) => a.setor === setor)
-    .sort((a, b) => a.nome.localeCompare(b.nome));
+    .map(normalizarAparelho)
+    .sort(porPlano);
 }
 
 export function aparelho(id) {
-  return _fotosAparelhos.find((a) => a.id === id) || null;
+  const registro = _fotosAparelhos.find((a) => a.id === id);
+  return registro ? normalizarAparelho(registro) : null;
 }
 
-export async function salvarAparelho({ setor, nome, observacao = "" }) {
-  const registro = {
-    setor, nome: nome.trim(), observacao: observacao.trim(),
-    criadoEm: hoje(), fotos: [],
-  };
+export function todosAparelhos() {
+  return _fotosAparelhos.map(normalizarAparelho).sort(porPlano);
+}
+
+// Setores já usados por algum aparelho fora do sistema.
+export function setoresDeAparelhos() {
+  const nomes = new Set(_fotosAparelhos.map((a) => texto(a.setor)).filter(Boolean));
+  return [...nomes].sort((a, b) => a.localeCompare(b, "pt-BR"));
+}
+
+// Listas de escolha do formulário, a partir dos equipamentos importados.
+export function opcoesCadastroAparelho() {
+  return opcoesCadastro(_equipamentos);
+}
+
+// `valores` é o objeto `valores` de validarAparelho().
+export async function salvarAparelho(valores) {
+  const registro = { ...valores, criadoEm: hoje(), fotos: [] };
   const id = await db.put("fotos_aparelhos", registro);
   registro.id = id;
   _fotosAparelhos.push(registro);
-  return registro;
+  return normalizarAparelho(registro);
 }
 
-export async function atualizarAparelho(id, { nome, observacao }) {
+export async function atualizarAparelho(id, valores) {
   const registro = _fotosAparelhos.find((a) => a.id === id);
   if (!registro) return;
-  registro.nome = nome.trim();
-  registro.observacao = (observacao || "").trim();
+  Object.assign(registro, valores);
+  delete registro.nome;
   await db.put("fotos_aparelhos", registro);
 }
 
@@ -309,13 +329,13 @@ export function todosAparelhosAgrupadosPorSetor() {
   const grupos = new Map();
   for (const registro of _fotosAparelhos) {
     if (!grupos.has(registro.setor)) grupos.set(registro.setor, []);
-    grupos.get(registro.setor).push(registro);
+    grupos.get(registro.setor).push(normalizarAparelho(registro));
   }
   return [...grupos.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([setor, aparelhos]) => ({
       setor,
-      aparelhos: [...aparelhos].sort((a, b) => a.nome.localeCompare(b.nome)),
+      aparelhos: [...aparelhos].sort(porPlano),
     }));
 }
 

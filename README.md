@@ -29,7 +29,7 @@ Na primeira leitura de QR code ou foto, o Android pede permissão para usar a
 > **Atualizando para uma versão nova:** instale o novo `.apk` por cima; os dados
 > do celular são mantidos. Se o Android recusar ("conflito com pacote
 > existente"), será preciso desinstalar a versão antiga, o que **apaga os dados**.
-> Antes disso, use **Planilhas → Exportar planilha** e **Fotos → Exportar fotos**.
+> Antes disso, use **Planilhas → Exportar planilha**, **Fotos → Exportar tabela** e **Fotos → Exportar fotos**.
 
 ---
 
@@ -76,20 +76,42 @@ setor na pesquisa)? Aparelhos sem patrimônio que já estão cadastrados devem
 ser auditados normalmente, pelo formulário.
 
 1. Dentro do setor, toque em **Aparelho fora do sistema**.
-2. Toque em **+ Novo aparelho**, dê um **nome genérico** (ex.: *Monitor multiparâmetro*) e, se quiser, uma observação.
+2. Toque em **+ Novo aparelho** e preencha:
+
+| Campo | O que fazer |
+|---|---|
+| **Setor** | Escolha o setor onde o aparelho está. Vem com o setor atual. |
+| **Plano descrição (nome do equipamento)** | Escolha da lista. A lista vem dos equipamentos da planilha de auditoria já importada. |
+| **Fabricante** | Escolha da lista. Os fabricantes já usados com aquele nome aparecem primeiro. |
+| **Modelo** | Escolha da lista. Os modelos daquele fabricante aparecem primeiro. |
+| **Nº de série** e **Patrimônio** | Texto livre, opcionais. |
+| **Tipo de posse** | Próprio, Comodato, Locado ou Emprestado. É obrigatório. Na tabela exportada, esta coluna se chama *Situação do Equipamento*. |
+| **Observação** | Texto livre, opcional. |
+
+Quando o aparelho não está na lista, marque a caixinha:
+
+- **Fabricante não encontrado**: o fabricante vira texto livre. O modelo também vira texto livre (a caixinha do modelo é marcada junto).
+- **Modelo não encontrado**: só o modelo vira texto livre.
+
+O campo de texto livre pode ficar vazio. Escolher um valor fora da lista,
+sem marcar a caixinha, dá erro e o aparelho não é salvo.
+
 3. Toque em **Tirar foto** quantas vezes precisar. Fotografe **todas** as informações que o aparelho tiver: **plaqueta de identificação, número de série, modelo e fabricante**.
 
-Todas as fotos ficam na aba **Fotos**, organizadas por setor e por aparelho. O
-botão **Exportar fotos** gera um `.zip` separado da planilha, com uma pasta por
-setor e por aparelho:
+Na aba **Fotos** há dois botões, em arquivos separados:
+
+- **Exportar tabela**: gera uma planilha `.xlsx` com uma linha por aparelho, nesta ordem de colunas: *Setor | Modelo | Plano Descrição | Fabricante | Situação do Equipamento | Nº Série | Patrimônio*.
+- **Exportar fotos**: gera um `.zip` com uma pasta por plano descrição. Dentro, cada foto é nomeada com o fabricante, o identificador (nº de série; se não houver, o patrimônio; se não houver nenhum, `SEM-ID-<n>`) e o número da foto:
 
 ```
 Fotos_Auditoria_NOME_DATA.zip
-└── PRONTO SOCORRO INFANTIL/
-    └── Monitor multiparâmetro (#3)/
-        ├── foto-1.jpg
-        └── foto-2.jpg
+└── MONITOR MULTIPARAMETRICO/
+    ├── SHIMADZU_12345_1.jpg
+    ├── SHIMADZU_12345_2.jpg
+    └── MINDRAY_SEM-ID-7_1.jpg
 ```
+
+Aparelhos sem fotos aparecem na tabela, mas não geram arquivos no `.zip`.
 
 ### 5. TAGs fora do padrão
 
@@ -147,6 +169,7 @@ auditoria_ativos/
 │   ├── css/estilo.css   Visual (cores nas variáveis do início do arquivo)
 │   ├── js/
 │   │   ├── config.js    Padrão de TAG, nomes de colunas, situações da TAG
+│   │   ├── aparelhos-fora.js  Cadastro de aparelhos fora do sistema (regras puras, testadas)
 │   │   ├── views/       Uma tela por arquivo
 │   │   ├── vendor/      SheetJS (Excel) e jsQR
 │   │   └── ...          Banco local, regras, leitor de QR, exportação

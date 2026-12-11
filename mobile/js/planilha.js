@@ -113,3 +113,18 @@ export function gerar(itens) {
     type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   });
 }
+
+// Tabela dos aparelhos fora do sistema. `linhas` já vem com o cabeçalho
+// (linhasTabela() de aparelhos-fora.js). Devolve um Blob.
+export function gerarTabelaAparelhos(linhas) {
+  const aba = XLSX.utils.aoa_to_sheet(linhas);
+  const larguras = [28, 22, 36, 22, 22, 20, 16];
+  aba["!cols"] = larguras.map((wch) => ({ wch }));
+
+  const livro = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(livro, aba, config.NOME_ABA_APARELHOS);
+  const saida = XLSX.write(livro, { type: "array", bookType: "xlsx" });
+  return new Blob([saida], {
+    type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  });
+}

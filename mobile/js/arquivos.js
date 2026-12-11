@@ -2,6 +2,7 @@
 import * as mesclagem from "./mesclagem.js";
 import * as planilha from "./planilha.js";
 import * as repositorio from "./repositorio.js";
+import { caminhosFotos, linhasTabela } from "./aparelhos-fora.js";
 import { criarZip } from "./zip.js";
 import { compactar } from "./utils.js";
 
@@ -43,13 +44,17 @@ export async function importarArquivos(arquivos, modo) {
   return { totais, mensagens };
 }
 
-export function nomeArquivoExportacao() {
-  const auditor = compactar(repositorio.preferencia("auditor")) || "SEM_AUDITOR";
+// Data e hora para nomes de arquivo, ex.: 2026-12-11_1430.
+function carimbo() {
   const agora = new Date();
   const pad = (n) => String(n).padStart(2, "0");
-  const carimbo = `${agora.getFullYear()}-${pad(agora.getMonth() + 1)}-${pad(agora.getDate())}_` +
-                  `${pad(agora.getHours())}${pad(agora.getMinutes())}`;
-  return `Auditoria_de_Ativos_${auditor}_${carimbo}.xlsx`;
+  return `${agora.getFullYear()}-${pad(agora.getMonth() + 1)}-${pad(agora.getDate())}_` +
+         `${pad(agora.getHours())}${pad(agora.getMinutes())}`;
+}
+
+export function nomeArquivoExportacao() {
+  const auditor = compactar(repositorio.preferencia("auditor")) || "SEM_AUDITOR";
+  return `Auditoria_de_Ativos_${auditor}_${carimbo()}.xlsx`;
 }
 
 function blobParaBase64(blob) {
@@ -91,34 +96,28 @@ export async function exportar() {
 
 function nomeArquivoFotos() {
   const auditor = compactar(repositorio.preferencia("auditor")) || "SEM_AUDITOR";
-  const agora = new Date();
-  const pad = (n) => String(n).padStart(2, "0");
-  const carimbo = `${agora.getFullYear()}-${pad(agora.getMonth() + 1)}-${pad(agora.getDate())}_` +
-                  `${pad(agora.getHours())}${pad(agora.getMinutes())}`;
-  return `Fotos_Auditoria_${auditor}_${carimbo}.zip`;
+  return `Fotos_Auditoria_${auditor}_${carimbo()}.zip`;
 }
 
-// Substitui caracteres inválidos em caminho de arquivo (/, \, :, etc.) por
-// "_", pra um nome de setor/aparelho digitado livremente não corromper a
-// estrutura de pastas do .zip.
-function nomeArquivoSeguro(nome) {
-  return nome.replace(/[\\/:*?"<>|]/g, "_").trim() || "Sem nome";
-}
-
+// Zip de fotos: PLANO/FABRICANTE_IDENTIFICADOR_n.jpg (ver caminhosFotos).
 export async function exportarFotos() {
-  const grupos = repositorio.todosAparelhosAgrupadosPorSetor();
   const entradas = [];
-  for (const { setor, aparelhos } of grupos) {
-    for (const aparelho of aparelhos) {
-      const pasta = `${nomeArquivoSeguro(setor)}/${nomeArquivoSeguro(aparelho.nome)} (#${aparelho.id})`;
-      for (const [indice, foto] of aparelho.fotos.entries()) {
-        const bytes = new Uint8Array(await foto.blob.arrayBuffer());
-        entradas.push({ caminho: `${pasta}/foto-${indice + 1}.jpg`, bytes });
-      }
-    }
+  for (const { caminho, foto } of caminhosFotos(repositorio.todosAparelhos())) {
+    const bytes = new Uint8Array(await foto.blob.arrayBuffer());
+    entradas.push({ caminho, bytes });
   }
   const blob = criarZip(entradas);
   await compartilharOuBaixarArquivo(blob, nomeArquivoFotos());
+}
+
+function nomeArquivoTabelaAparelhos() {
+  const auditor = compactar(repositorio.preferencia("auditor")) || "SEM_AUDITOR";
+  return `Aparelhos_Fora_do_Sistema_${auditor}_${carimbo()}.xlsx`;
+}
+
+export async function exportarTabelaAparelhos() {
+  const blob = planilha.gerarTabelaAparelhos(linhasTabela(repositorio.todosAparelhos()));
+  await compartilharOuBaixarArquivo(blob, nomeArquivoTabelaAparelhos());
 }
 
 export async function limparTudo(confirmacao) {
