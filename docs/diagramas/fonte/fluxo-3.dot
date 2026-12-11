@@ -1,0 +1,58 @@
+digraph F3 {
+  graph [rankdir=TB, splines=ortho, nodesep=0.45, ranksep=0.32, bgcolor="transparent", pad=0.1];
+  node  [fontname="Source Sans 3", fontsize=11, shape=box, width=1.7, height=0.55, color="#222222", penwidth=1.1, margin="0.12,0.06"];
+  edge  [color="#222222", arrowsize=0.7, penwidth=1.0];
+
+  ini  [group=main, label="Aparelho fora do\nsistema", style="rounded,filled", fillcolor="#e9e9e9"];
+  a1   [group=main, label="No setor, tocar em\nAparelho fora do\nsistema"];
+  d1   [group=main, label="Esse aparelho já\nfoi registrado\nantes?", shape=diamond, width=2.1, height=1.5];
+  s1   [label="Sim", shape=plaintext, width=0.3, height=0.2, fontsize=10];
+  n1   [label="Não", shape=plaintext, width=0.3, height=0.2, fontsize=10];
+  abrir[label="Abrir o aparelho\nna lista do setor"];
+  novo [group=main, label="Tocar em + Novo\naparelho"];
+  plano[label="Escolher o setor e o\nplano descrição\n(nome do equipamento)\nda lista", shape=polygon, sides=4, skew=0.28, width=2.4];
+  d2   [group=main, label="Fabricante\nestá na lista?", shape=diamond, width=1.9, height=1.25];
+  s2   [label="Sim", shape=plaintext, width=0.3, height=0.2, fontsize=10];
+  n2   [label="Não", shape=plaintext, width=0.3, height=0.2, fontsize=10];
+  fab  [label="Escolher o\nfabricante da lista", shape=polygon, sides=4, skew=0.28, width=2.1];
+  fabl [label="Marcar Fabricante não\nencontrado e digitar\nfabricante e modelo", shape=polygon, sides=4, skew=0.28, width=2.4];
+  d3   [label="Modelo está\nna lista?", shape=diamond, width=1.7, height=1.15];
+  s3   [label="Sim", shape=plaintext, width=0.3, height=0.2, fontsize=10];
+  n3   [label="Não", shape=plaintext, width=0.3, height=0.2, fontsize=10];
+  mod  [label="Escolher o\nmodelo da lista", shape=polygon, sides=4, skew=0.28, width=1.9];
+  modl [label="Marcar Modelo não\nencontrado e\ndigitar o modelo", shape=polygon, sides=4, skew=0.28, width=2.1];
+  dados[label="Informar nº de série,\npatrimônio, tipo de posse\n(Próprio, Comodato, Locado,\nEmprestado) e observação", shape=polygon, sides=4, skew=0.28, width=2.6];
+  d4   [group=main, label="Campos\nválidos?", shape=diamond, width=1.6, height=1.1];
+  s4   [label="Sim", shape=plaintext, width=0.3, height=0.2, fontsize=10];
+  n4   [label="Não", shape=plaintext, width=0.3, height=0.2, fontsize=10];
+  erro [label="Corrigir os campos\nmarcados em vermelho"];
+  criar[label="Criar aparelho", shape=cylinder, style=filled, fillcolor="#efefef", height=0.75];
+  foto [label="Tirar fotos da\nplaqueta, do nº de\nsérie, do modelo e\ndo fabricante", shape=polygon, sides=4, skew=0.28, width=2.3];
+  grav [label="Gravar foto no\ncelular", shape=cylinder, style=filled, fillcolor="#efefef", height=0.75];
+  d5   [label="Falta fotografar\nalguma\ninformação que o\naparelho tenha?", shape=diamond, width=2.3, height=1.7];
+  s5   [label="Sim", shape=plaintext, width=0.3, height=0.2, fontsize=10];
+  n5   [label="Não", shape=plaintext, width=0.3, height=0.2, fontsize=10];
+  fim  [label="Aparelho pronto\nna aba Fotos", style="rounded,filled", fillcolor="#e9e9e9"];
+
+  ini -> a1 -> d1;
+  d1 -> s1 [arrowhead=none]; s1 -> abrir;
+  d1 -> n1 [arrowhead=none]; n1 -> novo;
+  novo -> plano -> d2;
+  d2 -> s2 [arrowhead=none]; s2 -> fab -> d3;
+  d2 -> n2 [arrowhead=none]; n2 -> fabl;
+  d3 -> s3 [arrowhead=none]; s3 -> mod;
+  d3 -> n3 [arrowhead=none]; n3 -> modl;
+  mod -> dados; modl -> dados; fabl -> dados;
+  dados -> d4;
+  d4 -> s4 [arrowhead=none]; s4 -> criar;
+  d4 -> n4 [arrowhead=none]; n4 -> erro;
+  erro -> dados [constraint=false];
+  abrir -> foto; criar -> foto;
+  foto -> grav -> d5;
+  d5 -> s5 [arrowhead=none]; s5 -> foto [constraint=false];
+  d5 -> n5 [arrowhead=none]; n5 -> fim;
+  {rank=same; s1; n1}
+  {rank=same; s2; n2}
+  {rank=same; s3; n3}
+  {rank=same; s4; n4}
+}

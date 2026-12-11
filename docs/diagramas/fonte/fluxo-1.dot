@@ -1,0 +1,47 @@
+digraph F1 {
+  graph [rankdir=TB, splines=ortho, nodesep=0.45, ranksep=0.3, bgcolor="transparent", pad=0.1];
+  node  [fontname="Source Sans 3", fontsize=11, shape=box, width=1.7, height=0.55, color="#222222", penwidth=1.1, margin="0.12,0.06"];
+  edge  [color="#222222", arrowsize=0.7, penwidth=1.0];
+  ini [label="Início", style="rounded,filled", fillcolor="#e9e9e9", group=m];
+  baixar [label="Baixar app-debug.zip,\nextrair e instalar o .apk", shape=polygon, sides=4, skew=0.28, width=2.2, group=m];
+  abrir [label="Abrir o app\nAuditoria de Ativos", group=m];
+  d1 [label="Nome do auditor\njá definido?", shape=diamond, width=1.9, height=1.2, group=m];
+  n1 [label="Não", shape=plaintext, width=0.3, height=0.2, fontsize=10];
+  s1 [label="Sim", shape=plaintext, width=0.3, height=0.2, fontsize=10];
+  auditor [label="Tocar em Definir\nauditor e informar\no nome", shape=polygon, sides=4, skew=0.28, width=2.0];
+  d2 [label="Planilhas do Effort\ndesta auditoria já\nimportadas?", shape=diamond, width=2.1, height=1.35, group=m];
+  n2 [label="Não", shape=plaintext, width=0.3, height=0.2, fontsize=10];
+  s2 [label="Sim", shape=plaintext, width=0.3, height=0.2, fontsize=10];
+  importar [label="Planilhas: importar a\nplanilha de auditoria,\nmodo Substituir, e a base\nde equipamentos do Effort", shape=polygon, sides=4, skew=0.28, width=2.5];
+  pesquisar [label="Pesquisar o setor pelo\nnome ou sigla: CME,\nUTI, PS...", shape=polygon, sides=4, skew=0.28, width=2.2, group=m];
+  setor [label="Abrir o setor", group=m];
+  f2 [label="Auditar o\nequipamento - Fluxo 2", peripheries=2, group=m];
+  d3 [label="Ainda há\nequipamentos\nneste setor?", shape=diamond, width=1.9, height=1.3, group=m];
+  s3 [label="Sim", shape=plaintext, width=0.3, height=0.2, fontsize=10];
+  n3 [label="Não", shape=plaintext, width=0.3, height=0.2, fontsize=10];
+  d4 [label="Ainda há setores\na auditar?", shape=diamond, width=1.9, height=1.2, group=m];
+  s4 [label="Sim", shape=plaintext, width=0.3, height=0.2, fontsize=10];
+  n4 [label="Não", shape=plaintext, width=0.3, height=0.2, fontsize=10];
+  expx [label="Planilhas: Exportar\nplanilha .xlsx", shape=polygon, sides=4, skew=0.28, width=2.0, group=m];
+  expt [label="Fotos: Exportar tabela\nde aparelhos fora do\nsistema .xlsx", shape=polygon, sides=4, skew=0.28, width=2.2, group=m];
+  expf [label="Fotos: Exportar\nfotos .zip", shape=polygon, sides=4, skew=0.28, width=2.0, group=m];
+  d5 [label="Mais de um\nauditor trabalhou\nnesta auditoria?", shape=diamond, width=2.0, height=1.35, group=m];
+  s5 [label="Sim", shape=plaintext, width=0.3, height=0.2, fontsize=10];
+  n5 [label="Não", shape=plaintext, width=0.3, height=0.2, fontsize=10];
+  f5 [label="Consolidar as\nplanilhas - Fluxo 5", peripheries=2];
+  fim [label="Fim", style="rounded,filled", fillcolor="#e9e9e9", group=m];
+
+  ini -> baixar -> abrir -> d1;
+  d1 -> n1 [arrowhead=none]; n1 -> auditor -> d2;
+  d1 -> s1 [arrowhead=none]; s1 -> d2;
+  d2 -> n2 [arrowhead=none]; n2 -> importar -> pesquisar;
+  d2 -> s2 [arrowhead=none]; s2 -> pesquisar;
+  pesquisar -> setor -> f2 -> d3;
+  d3 -> s3 [arrowhead=none]; s3 -> f2 [constraint=false];
+  d3 -> n3 [arrowhead=none]; n3 -> d4;
+  d4 -> s4 [arrowhead=none]; s4 -> pesquisar [constraint=false];
+  d4 -> n4 [arrowhead=none]; n4 -> expx -> expt -> expf -> d5;
+  d5 -> s5 [arrowhead=none]; s5 -> f5 -> fim;
+  d5 -> n5 [arrowhead=none]; n5 -> fim;
+  {rank=same; n1; s1} {rank=same; n2; s2} {rank=same; s3; n3} {rank=same; s4; n4} {rank=same; s5; n5}
+}
